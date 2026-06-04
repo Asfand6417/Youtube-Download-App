@@ -1,0 +1,15 @@
+services:
+  yt-downloader:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: TubeDock
+      APP_DATA_DIR: /data
+      MAX_QUEUE_SIZE: "25"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: "0.75"
+

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }}</title>
+    <meta name="description" content="A lightweight YouTube downloader built for low-resource container deployment.">
+    <link rel="stylesheet" href="/static/app.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero__copy">
+          <span class="eyebrow">Lean download stack</span>
+          <h1>{{ app_name }}</h1>
+          <p class="hero__lede">
+            Inspect a video, queue a download, and track progress in one low-footprint FastAPI container.
+          </p>
+          <div class="hero__chips" aria-label="Architecture highlights">
+            <span class="chip">Single worker</span>
+            <span class="chip">SQLite queue</span>
+            <span class="chip">yt-dlp + ffmpeg</span>
+          </div>
+        </div>
+        <aside class="hero__statcard">
+          <div class="stat">
+            <span class="stat__label">Default preset</span>
+            <strong class="stat__value">Fast MP4</strong>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Container model</span>
+            <strong class="stat__value">One service</strong>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Storage</span>
+            <strong class="stat__value">Mounted volume</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid">
+        <article class="panel composer">
+          <div class="panel__header">
+            <div>
+              <span class="panel__eyebrow">Downloader</span>
+              <h2>Paste a URL</h2>
+            </div>
+            <p class="panel__hint">Inspect first, then download with the preset that matches your quality and CPU budget.</p>
+          </div>
+
+          <form id="download-form" class="composer__form">
+            <label class="field">
+              <span>YouTube URL</span>
+              <input id="video-url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" required>
+            </label>
+
+            <label class="field">
+              <span>Download preset</span>
+              <select id="preset" name="preset">
+                {% for preset in presets %}
+                  <option value="{{ preset.key.value }}" {% if preset.default %}selected{% endif %}>
+                    {{ preset.label }}
+                  </option>
+                {% endfor %}
+              </select>
+            </label>
+
+            <div class="composer__actions">
+              <button type="submit" data-mode="analyze" class="button button--ghost">Inspect</button>
+              <button type="submit" data-mode="download" class="button">Download</button>
+            </div>
+          </form>
+
+          <section id="analysis-panel" class="analysis" aria-live="polite">
+            <div class="analysis__empty">
+              Paste a YouTube URL to inspect the metadata before queuing a download.
+            </div>
+          </section>
+        </article>
+
+        <article class="panel queue">
+          <div class="panel__header">
+            <div>
+              <span class="panel__eyebrow">Queue</span>
+              <h2>Recent jobs</h2>
+            </div>
+            <p class="panel__hint">Jobs update in place while the worker downloads or finalizes the file.</p>
+          </div>
+
+          <div id="job-list" class="job-list">
+            {% if jobs %}
+              {% for job in jobs %}
+                <article class="job-card" data-job-id="{{ job.id }}" data-status="{{ job.status.value }}">
+                  <div class="job-card__thumb">
+                    {% if job.thumbnail %}
+                      <img src="{{ job.thumbnail }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                    {% else %}
+                      <div class="job-card__thumb-fallback"></div>
+                    {% endif %}
+                  </div>
+                  <div class="job-card__body">
+                    <div class="job-card__topline">
+                      <div>
+                        <h3>{{ job.title or "Untitled video" }}</h3>
+                        <p class="job-card__meta">
+                          {{ job.uploader or "Unknown uploader" }}
+                          · {{ job.created_at.strftime("%b %d, %H:%M UTC") }}
+                        </p>
+                      </div>
+                      <span class="badge badge--{{ job.status.value }}">
+                        {{ job.status.value.replace('_', ' ') }}
+                      </span>
+                    </div>
+
+                    <div class="progress" aria-hidden="true">
+                      <span class="progress__fill" style="width: {{ job.progress or 0 }}%;"></span>
+                    </div>
+
+                    <p class="job-card__message">{{ job.message or "Waiting in queue" }}</p>
+
+                    <div class="job-card__footer">
+                      <span class="job-card__file">{{ job.output_name or "Pending output file" }}</span>
+                      <div class="job-card__links">
+                        {% if job.download_url %}
+                          <a class="text-link" href="{{ job.download_url }}">Download</a>
+                        {% endif %}
+                        <button class="text-link button-link" type="button" data-action="refresh-job" data-job-id="{{ job.id }}">
+                          Refresh
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            {% else %}
+              <div class="empty-state">
+                No jobs yet. Your first download will appear here.
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
+

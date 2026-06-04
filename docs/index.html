@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TubeDock | YouTube Downloader</title>
+    <meta name="description" content="TubeDock is a lean, container-first YouTube downloader with a polished web UI and static GitHub Pages showcase.">
+    <meta name="theme-color" content="#07111f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./site.css">
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop backdrop--left"></div>
+    <div class="backdrop backdrop--right"></div>
+
+    <header class="topbar">
+      <div class="topbar__brand">
+        <div class="logo-mark">TD</div>
+        <div>
+          <p class="eyebrow">GitHub Pages showcase</p>
+          <h1>TubeDock</h1>
+        </div>
+      </div>
+      <nav class="topbar__nav">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#deploy">Deploy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">Professional YouTube downloader</p>
+          <h2>Fast, container-first downloads with a premium web experience.</h2>
+          <p class="hero__copy">
+            TubeDock combines a modern FastAPI backend, yt-dlp, SQLite job state, and a single worker thread
+            to keep the runtime lightweight. This GitHub Pages site presents the product with a polished UI
+            demo while the full downloader runs in Docker or on your own server.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#demo">Preview the UI</a>
+            <a class="button button--ghost" href="#deploy">View deployment</a>
+          </div>
+          <div class="hero__stats">
+            <article>
+              <strong>1</strong>
+              <span>worker thread</span>
+            </article>
+            <article>
+              <strong>1</strong>
+              <span>container</span>
+            </article>
+            <article>
+              <strong>0</strong>
+              <span>frontend build step</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero__panel">
+          <div class="status-card">
+            <div class="status-card__top">
+              <span class="chip chip--live">Live demo</span>
+              <span class="chip">Fast MP4</span>
+            </div>
+            <h3>https://www.youtube.com/watch?v=dQw4w9WgXcQ</h3>
+            <p class="muted">Inspect metadata, choose a preset, and queue the download.</p>
+            <div class="progress">
+              <div class="progress__fill" data-progress></div>
+            </div>
+            <div class="status-card__footer">
+              <span data-status>Queued</span>
+              <span data-percent>0%</span>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <article>
+              <span>Backend</span>
+              <strong>FastAPI</strong>
+            </article>
+            <article>
+              <span>Queue</span>
+              <strong>SQLite</strong>
+            </article>
+            <article>
+              <span>Download</span>
+              <strong>yt-dlp</strong>
+            </article>
+            <article>
+              <span>Merge</span>
+              <strong>ffmpeg</strong>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section id="demo" class="section">
+        <div class="section__header">
+          <p class="eyebrow">UI preview</p>
+          <h2>Designed to feel like a real product, not a demo stub.</h2>
+        </div>
+        <div class="mock-app">
+          <div class="mock-app__sidebar">
+            <div class="mock-app__brand">TubeDock</div>
+            <div class="mock-app__nav">
+              <button class="is-active">Analyze</button>
+              <button>Queue</button>
+              <button>History</button>
+            </div>
+            <div class="mock-app__note">
+              <strong>Resource-aware</strong>
+              <span>One worker, one database file, one service.</span>
+            </div>
+          </div>
+          <div class="mock-app__main">
+            <div class="form-row">
+              <label>
+                <span>YouTube URL</span>
+                <div class="input-sample">https://www.youtube.com/watch?v=abc123</div>
+              </label>
+              <label>
+                <span>Preset</span>
+                <div class="select-sample">Fast MP4</div>
+              </label>
+            </div>
+            <div class="analysis-card">
+              <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Video thumbnail preview">
+              <div>
+                <h3>Build a beautiful downloader UI with low resource usage</h3>
+                <p>Creator Lab · 12:48 · 218K views</p>
+                <div class="analysis-card__meta">
+                  <span>1080p</span>
+                  <span>mp4</span>
+                  <span>44.2 MB</span>
+                </div>
+              </div>
+            </div>
+            <div class="queue-list">
+              <article class="queue-item">
+                <div>
+                  <strong>Downloaded file</strong>
+                  <p>creator-lab-demo-abc123.mp4</p>
+                </div>
+                <span class="badge badge--done">Completed</span>
+              </article>
+              <article class="queue-item">
+                <div>
+                  <strong>Current job</strong>
+                  <p>Processing with a single worker thread</p>
+                </div>
+                <span class="badge badge--active">Downloading</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section__header">
+          <p class="eyebrow">Features</p>
+          <h2>Everything needed for a polished, lightweight downloader.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>Lean architecture</h3>
+            <p>No Redis, no queue broker, no frontend build chain. Just FastAPI, yt-dlp, SQLite, and Docker.</p>
+          </article>
+          <article>
+            <h3>Queue visibility</h3>
+            <p>The app tracks queued, downloading, completed, and failed jobs with progress snapshots.</p>
+          </article>
+          <article>
+            <h3>Quality presets</h3>
+            <p>Fast MP4 for low CPU usage, or best-quality downloads with optional merge handling.</p>
+          </article>
+          <article>
+            <h3>Container ready</h3>
+            <p>The Docker image installs only what the downloader needs and runs as a non-root user.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="section__header">
+          <p class="eyebrow">Architecture</p>
+          <h2>Built as a compact monolith for minimal operational overhead.</h2>
+        </div>
+        <div class="architecture">
+          <article>
+            <span>Presentation</span>
+            <h3>Static showcase + responsive app UI</h3>
+            <p>GitHub Pages hosts the public showcase while the FastAPI app serves the real downloader interface.</p>
+          </article>
+          <article>
+            <span>Application</span>
+            <h3>Job manager and download workflow</h3>
+            <p>A single worker thread serializes downloads and updates job state in SQLite.</p>
+          </article>
+          <article>
+            <span>Infrastructure</span>
+            <h3>yt-dlp, ffmpeg, SQLite, Docker</h3>
+            <p>The runtime stays small and predictable, which keeps RAM and CPU usage under control.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="deploy" class="section section--split">
+        <div>
+          <p class="eyebrow">Deployment</p>
+          <h2>Publish the source on GitHub, enable Pages, and run the app in Docker.</h2>
+          <ol class="steps">
+            <li>Push the repository to GitHub.</li>
+            <li>Enable GitHub Pages from the `docs/` directory.</li>
+            <li>Build and run the container with `docker compose up --build`.</li>
+            <li>Point the public site at the Pages URL and the app at your server endpoint.</li>
+          </ol>
+        </div>
+        <aside class="callout">
+          <p class="eyebrow">Note</p>
+          <h3>GitHub Pages is static-only.</h3>
+          <p>
+            The Pages site provides the polished public UI and product story. The actual downloader backend
+            still runs in Docker or another server environment because yt-dlp and ffmpeg need server-side execution.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>TubeDock. Built for a lean deployment story and a premium first impression.</p>
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>
+

@@ -1,0 +1,12 @@
+.deps/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+data/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
