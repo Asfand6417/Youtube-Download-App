@@ -66,5 +66,6 @@ See [docs/architecture.md](docs/architecture.md) for the system diagram and requ
 
 ## GitHub Pages
 
-When Pages is enabled for this repository, point it at the `docs/` directory. The static site is designed
-to be the public-facing demo and product overview for TubeDock.
+The repository root now includes an `index.html` that forwards visitors to the polished showcase, so GitHub
+Pages will no longer fall back to the README. If you point Pages at the `docs/` directory, the same
+showcase is available directly there too.

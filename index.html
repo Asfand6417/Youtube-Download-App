@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TubeDock | Showcase</title>
+    <meta name="description" content="TubeDock is a lean, container-first YouTube downloader with a polished public showcase.">
+    <meta http-equiv="refresh" content="0; url=./docs/">
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111f;
+        --panel: rgba(15, 24, 43, 0.92);
+        --line: rgba(177, 196, 232, 0.16);
+        --text: #eff4ff;
+        --muted: #9bb0d1;
+        --accent: #ff7a45;
+        --accent-2: #49d1c1;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(255, 122, 69, 0.22), transparent 28%),
+          radial-gradient(circle at top right, rgba(73, 209, 193, 0.18), transparent 24%),
+          linear-gradient(180deg, #07111f 0%, #050a13 100%);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(760px, 100%);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(16, 26, 46, 0.9), rgba(7, 12, 21, 0.94));
+        box-shadow: var(--shadow);
+        padding: 30px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+        color: #ffd27d;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        line-height: 0.98;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 22px 0 0;
+      }
+
+      .tile {
+        padding: 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .tile span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .tile strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.05rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .primary {
+        color: #1a0e09;
+        background: linear-gradient(135deg, var(--accent), #ff9d65);
+      }
+
+      .ghost {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .fineprint {
+        margin-top: 16px;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 760px) {
+        .card { padding: 22px; }
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+    <script>
+      window.location.replace("./docs/");
+    </script>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">TubeDock showcase</p>
+      <h1>Opening the polished product page.</h1>
+      <p>
+        GitHub Pages was previously showing the repository README because the site root did not have an
+        `index.html`. This page fixes that and forwards visitors to the professionally designed showcase.
+      </p>
+      <div class="grid" aria-label="Highlights">
+        <div class="tile">
+          <span>Web UI</span>
+          <strong>Modern, responsive showcase</strong>
+        </div>
+        <div class="tile">
+          <span>Runtime</span>
+          <strong>FastAPI + yt-dlp</strong>
+        </div>
+        <div class="tile">
+          <span>Deployment</span>
+          <strong>Docker + GitHub Pages</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="primary" href="./docs/">Open Showcase</a>
+        <a class="ghost" href="https://github.com/Asfand6417/Youtube-Download-App">Source Code</a>
+      </div>
+      <p class="fineprint">
+        If automatic redirect is disabled, use the button above to open the showcase.
+      </p>
+    </main>
+  </body>
+</html>
